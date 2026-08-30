@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmadbek Majmuasi - Mobil Ilova</title>
+    <link rel="icon" href="logo.png">
+    <link rel="manifest" href="manifest.json">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- GSAP & Draggable -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Draggable.min.js"></script>
+    <!-- QRCode JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+    <div class="bg-parallax" id="bgParallax"></div>
+
+    <!-- Top Action Bar -->
+    <div class="top-controls">
+        <button class="ctrl-btn" id="themeToggle" title="Mavzu"><i data-lucide="moon" id="themeIcon"></i></button>
+        <button class="ctrl-btn" id="soundToggle" title="Ovoz"><i data-lucide="volume-2" id="soundIcon"></i></button>
+    </div>
+
+    <!-- Toast Notification Holder -->
+    <div id="toastContainer"></div>
+
+    <!-- SVG Rope -->
+    <svg class="fixed-rope-svg" id="ropeSvg">
+        <path id="ropePath" d="M 0 0 Q 0 0 0 0" stroke="url(#ropeGradient)" stroke-width="4" fill="none" />
+        <defs>
+            <linearGradient id="ropeGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#3b82f6" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Main Card -->
+    <div class="card" id="mainCard">
+        <div class="card-shimmer"></div>
+
+        <div class="logo-container">
+            <img src="logo.png" alt="Logo" class="app-logo" onerror="this.src='https://via.placeholder.com/100?text=Logo'">
+        </div>
+
+        <h1 class="title" id="typeTitle">Ahmadbek Majmuasi</h1>
+        <p class="subtitle" id="typeSubtitle">Rasmiy mobil ilovasi</p>
+
+        <!-- Download Button -->
+        <div class="download-box">
+            <button class="btn-download" id="downloadBtn">
+                <i data-lucide="download" id="dlIcon"></i>
+                <span id="dlText">Yuklab olish (.APK)</span>
+                <div class="dl-progress" id="dlProgress"></div>
+            </button>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn-icon" id="openQrBtn" title="QR Kod"><i data-lucide="qr-code"></i></button>
+            <button class="btn-icon" id="shareBtn" title="Ulashish"><i data-lucide="share-2"></i></button>
+            <button class="btn-icon" id="openFeedbackBtn" title="Fikr bildirish"><i data-lucide="message-square"></i></button>
+        </div>
+
+        <div class="info-grid">
+<!-- Dastlab yashirin turuvchi text -->
+<p id="liveStatusText" style="display: none; margin-top: 14px; font-size: 13px; opacity: 0.8; text-align: center;">
+    Hozirda <span id="onlineCount" style="color: #4ade80; font-weight: 600;">1</span> kishi saftda
+</p>
+            <div class="info-item">
+                <div class="info-label">Fayl hajmi</div>
+                <div class="info-value">7.1 MB</div>
+            </div>
+            <div class="info-item cursor-pointer" id="openChangelogBtn">
+                <div class="info-label">Versiya</div>
+                <div class="info-value" style="color: #60a5fa;">v1.0.2 ℹ️</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Real Yuklashlar</div>
+                <div class="info-value" id="downloadCounter">1241+</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Reyting</div>
+                <div class="info-value" style="color: #f59e0b;">★ 4.9</div>
+            </div>
+        </div>
+    </div>
+
+<!-- QR Modal -->
+<div class="modal-overlay" id="qrModal">
+    <div class="modal-content">
+        <button class="modal-close">&times;</button>
+        <h3>Telefondan skanerlang</h3>
+        <div class="qr-placeholder">
+            <img src="qrcode.png" alt="QR Kod" style="width: 160px; height: 160px; border-radius: 12px; display: block; margin: 10px auto; object-fit: cover;">
+        </div>
+    </div>
+</div>
+
+    <!-- Feedback Modal -->
+    <div class="modal-overlay" id="feedbackModal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h3>Fikr bildirish</h3>
+            <textarea id="feedbackText" placeholder="Xabaringizni yazing..." rows="4" class="custom-input"></textarea>
+            <button class="btn-download width-100" id="sendFeedbackBtn" style="margin-top: 10px;">Yuborish</button>
+        </div>
+    </div>
+
+    <!-- Changelog Modal -->
+    <div class="modal-overlay" id="changelogModal">
+        <div class="modal-content text-left">
+            <button class="modal-close">&times;</button>
+            <h3>Yangilanishlar (v1.0.2)</h3>
+            <ul class="changelog-list">
+                <li> Real-time statistik hisoblagich ulindi.</li>
+                <li> Dark/Light rejimlari qo'shildi.</li>
+                <li> Telegram orqali fikr bildirish tizimi.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
