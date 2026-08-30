@@ -23,6 +23,63 @@ if (themeToggle) {
     });
 }
 
+// Sound Toggle (Ovozni yoqish/o'chirish)
+let isSoundEnabled = true;
+const soundToggle = document.getElementById('soundToggle');
+
+// Web Audio API yordamida audio faylsiz "click" ovozini hosil qilish
+function playClickSound() {
+    if (!isSoundEnabled) return;
+    
+    try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(600, audioCtx.currentTime); // Ovoz chastotasi
+        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.1);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.1);
+    } catch (e) {
+        console.error("Audio API xatoligi:", e);
+    }
+}
+
+if (soundToggle) {
+    soundToggle.addEventListener('click', () => {
+        isSoundEnabled = !isSoundEnabled;
+        
+        // Ikonkani o'zgartirish (volume-2 <-> volume-x)
+        const soundIcon = document.getElementById('soundIcon');
+        if (soundIcon) {
+            soundIcon.setAttribute('data-lucide', isSoundEnabled ? 'volume-2' : 'volume-x');
+            lucide.createIcons();
+        }
+
+        if (isSoundEnabled) {
+            playClickSound();
+            showToast("Ovozlar yoqildi");
+        } else {
+            showToast("Ovozlar o'chirildi");
+        }
+    });
+}
+
+// Boshqa tugmalar bosilganda ham shu ovoz chiqishi uchun handler
+document.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+        if (btn.id !== 'soundToggle') playClickSound();
+    });
+});
+
+
+
 // Download Logic (APK va IPA uchun universal funksiya)
 let downloadCount = 1241;
 
