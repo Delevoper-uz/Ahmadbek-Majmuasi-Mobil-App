@@ -288,3 +288,25 @@ window.addEventListener('offline', () => {
 window.addEventListener('online', () => {
     if (typeof showToast === 'function') showToast("Internet qayta tiklandi!");
 });
+
+function initTypingEffect() {
+    const titleElem = document.getElementById('typeTitle');
+    if (!titleElem) return;
+
+    // So'zlar orasidagi probel aniq ko'rsatildi
+    const fullText = "Ahmadbek Majmuasi"; 
+    titleElem.textContent = "";
+    let index = 0;
+
+    function typeChar() {
+        if (index < fullText.length) {
+            titleElem.textContent += fullText.charAt(index);
+            index++;
+            setTimeout(typeChar, 100);
+        }
+    }
+
+    setTimeout(typeChar, 400);
+}
+
+window.addEventListener('load', initTypingEffect);
