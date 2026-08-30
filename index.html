@@ -4,21 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ahmadbek Majmuasi - Mobil Ilova</title>
+    
+    <!-- iOS (iPhone/iPad) PWA maxsus teglari -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Ahmadbek">
+    <link rel="apple-touch-icon" href="logo.png">
+
     <link rel="icon" href="logo.png">
     <link rel="manifest" href="manifest.json">
+
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- GSAP & Draggable -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Draggable.min.js"></script>
-    <!-- QRCode JS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="dark-theme">
 
     <div class="bg-parallax" id="bgParallax"></div>
+
+    <!-- qolgan HTML kodlar shu yerdan davom etadi -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Draggable.min.js"></script>
+    <!-- QRCode JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
 
     <!-- Top Action Bar -->
     <div class="top-controls">
@@ -51,14 +65,20 @@
         <h1 class="title" id="typeTitle">Ahmadbek Majmuasi</h1>
         <p class="subtitle" id="typeSubtitle">Rasmiy mobil ilovasi</p>
 
-        <!-- Download Button -->
-        <div class="download-box">
-            <button class="btn-download" id="downloadBtn">
-                <i data-lucide="download" id="dlIcon"></i>
-                <span id="dlText">Yuklab olish (.APK)</span>
-                <div class="dl-progress" id="dlProgress"></div>
-            </button>
-        </div>
+<!-- Download Buttons Box -->
+<div class="download-box download-grid">
+    <button class="btn-download" id="downloadBtnApk">
+        <i data-lucide="download"></i>
+        <span>Android (.APK)</span>
+        <div class="dl-progress" id="dlProgressApk"></div>
+    </button>
+    
+    <button class="btn-download btn-ipa" id="downloadBtnIpa">
+        <i data-lucide="apple"></i>
+        <span>iOS (.IPA)</span>
+        <div class="dl-progress" id="dlProgressIpa"></div>
+    </button>
+</div>
 
         <div class="action-buttons">
             <button class="btn-icon" id="openQrBtn" title="QR Kod"><i data-lucide="qr-code"></i></button>

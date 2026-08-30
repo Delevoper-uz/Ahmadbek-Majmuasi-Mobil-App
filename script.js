@@ -3,6 +3,7 @@ if (window.lucide) lucide.createIcons();
 // Toast Notification
 function showToast(message) {
     const container = document.getElementById('toastContainer');
+    if (!container) return;
     const toast = document.createElement('div');
     toast.className = 'toast';
     toast.innerText = message;
@@ -12,47 +13,63 @@ function showToast(message) {
 
 // Theme Toggle
 const themeToggle = document.getElementById('themeToggle');
-themeToggle.addEventListener('click', () => {
-    document.body.classList.toggle('light-theme');
-    const isLight = document.body.classList.contains('light-theme');
-    document.getElementById('themeIcon').setAttribute('data-lucide', isLight ? 'sun' : 'moon');
-    lucide.createIcons();
-    showToast(isLight ? "Yorug' rejim" : "Tungi rejim");
-});
+if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('light-theme');
+        const isLight = document.body.classList.contains('light-theme');
+        document.getElementById('themeIcon').setAttribute('data-lucide', isLight ? 'sun' : 'moon');
+        lucide.createIcons();
+        showToast(isLight ? "Yorug' rejim" : "Tungi rejim");
+    });
+}
 
-// Download Logic
+// Download Logic (APK va IPA uchun universal funksiya)
 let downloadCount = 1241;
-const downloadBtn = document.getElementById('downloadBtn');
-const dlProgress = document.getElementById('dlProgress');
-const dlText = document.getElementById('dlText');
 
-downloadBtn.addEventListener('click', () => {
-    let progress = 0;
-    dlText.innerText = "Yuklanmoqda...";
-    
+function handleDownload(btnId, progressId, fileName, fileExt) {
+    const btn = document.getElementById(btnId);
+    const progress = document.getElementById(progressId);
+    if (!btn || !progress) return;
+
+    const spanText = btn.querySelector('span');
+    const originalText = spanText ? spanText.innerText : "";
+
+    let pValue = 0;
+    if (spanText) spanText.innerText = "Yuklanmoqda...";
+
     const interval = setInterval(() => {
-        progress += 10;
-        dlProgress.style.width = progress + "%";
-        
-        if (progress >= 100) {
+        pValue += 10;
+        progress.style.width = pValue + "%";
+
+        if (pValue >= 100) {
             clearInterval(interval);
-            dlText.innerText = "Tayyor!";
-            showToast("Yuklab olish boshlandi!");
-            
+            if (spanText) spanText.innerText = "Tayyor!";
+            showToast(`${fileExt} yuklab olish boshlandi!`);
+
             downloadCount++;
-            document.getElementById('downloadCounter').innerText = downloadCount + "+";
+            const counterElem = document.getElementById('downloadCounter');
+            if (counterElem) counterElem.innerText = downloadCount + "+";
 
             const a = document.createElement('a');
-            a.href = 'app.apk';
-            a.download = 'Ahmadbek_Majmuasi.apk';
+            a.href = fileName;
+            a.download = fileName;
             a.click();
 
             setTimeout(() => {
-                dlProgress.style.width = "0%";
-                dlText.innerText = "Yuklab olish (.APK)";
+                progress.style.width = "0%";
+                if (spanText) spanText.innerText = originalText;
             }, 2000);
         }
     }, 120);
+}
+
+// Tugmalarga bosish hodisalarini biriktirish
+document.getElementById('downloadBtnApk')?.addEventListener('click', () => {
+    handleDownload('downloadBtnApk', 'dlProgressApk', 'ahmadbek_majmuasi.apk', 'APK');
+});
+
+document.getElementById('downloadBtnIpa')?.addEventListener('click', () => {
+    handleDownload('downloadBtnIpa', 'dlProgressIpa', 'ahmadbek_majmuasi.ipa', 'IPA');
 });
 
 // Elastic SVG Rope Fix
@@ -104,21 +121,19 @@ const modals = {
 };
 
 function openModal(modal) {
+    if (!modal) return;
     modal.classList.add('active');
     document.body.classList.add('modal-open');
 }
 
 function closeModal() {
-    Object.values(modals).forEach(m => m.classList.remove('active'));
+    Object.values(modals).forEach(m => m && m.classList.remove('active'));
     document.body.classList.remove('modal-open');
 }
 
-document.getElementById('openQrBtn').addEventListener('click', () => {
-    openModal(modals.qr);
-});
-
-document.getElementById('openFeedbackBtn').addEventListener('click', () => openModal(modals.feedback));
-document.getElementById('openChangelogBtn').addEventListener('click', () => openModal(modals.changelog));
+document.getElementById('openQrBtn')?.addEventListener('click', () => openModal(modals.qr));
+document.getElementById('openFeedbackBtn')?.addEventListener('click', () => openModal(modals.feedback));
+document.getElementById('openChangelogBtn')?.addEventListener('click', () => openModal(modals.changelog));
 
 document.querySelectorAll('.modal-close').forEach(btn => {
     btn.addEventListener('click', closeModal);
@@ -130,11 +145,12 @@ window.addEventListener('click', (e) => {
     });
 });
 
-document.getElementById('sendFeedbackBtn').addEventListener('click', () => {
-    const text = document.getElementById('feedbackText').value;
+document.getElementById('sendFeedbackBtn')?.addEventListener('click', () => {
+    const textElem = document.getElementById('feedbackText');
+    const text = textElem ? textElem.value : "";
     if (!text) return showToast("Iltimos, xabar yozing!");
     showToast("Xabaringiz yuborildi!");
-    document.getElementById('feedbackText').value = "";
+    if (textElem) textElem.value = "";
     closeModal();
 });
 
@@ -145,11 +161,11 @@ window.addEventListener('load', () => {
 });
 window.addEventListener('resize', updateRope);
 
+// Real-time WebSocket Onlayn Hisoblagich
 function initOnlineCounter() {
     const onlineCountElem = document.getElementById('onlineCount');
     if (!onlineCountElem) return;
 
-    // Lokal kompyuterda test qilish uchun ws://localhost:8000/ws
     const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     const wsUrl = `${wsProtocol}//localhost:8000/ws`;
 
@@ -170,7 +186,6 @@ function initOnlineCounter() {
         };
 
         socket.onclose = function() {
-            // Ulanish uzilsa, 2 soniyadan keyin qayta ulanadi
             setTimeout(connect, 2000);
         };
     }
@@ -180,15 +195,13 @@ function initOnlineCounter() {
 
 window.addEventListener('load', initOnlineCounter);
 
-// Alt + Shift + A hodisasi (To'g'rilangan variant)
+// Alt + Shift + A hodisasi (Statusni ko'rsatish/yashirish)
 window.addEventListener('keydown', (event) => {
-    // Alt + Shift + A (yoki 'a' / 'Ф' / 'ф') bosilganini tekshirish
     if (event.altKey && event.shiftKey && (event.code === 'KeyA')) {
-        event.preventDefault(); // Brauzer standart amallarini to'xtatish
+        event.preventDefault();
 
         const statusElem = document.getElementById('liveStatusText');
         if (statusElem) {
-            // Elementning hozirgi haqiqiy display holatini olish
             const currentDisplay = window.getComputedStyle(statusElem).display;
 
             if (currentDisplay === 'none') {

@@ -194,6 +194,26 @@ body.light-theme .card {
     pointer-events: none;
     transition: opacity 0.3s ease;
 }
+/* Tugmalarni yonma-yon qilish */
+.download-grid {
+    display: flex;
+    gap: 10px;
+}
+
+.download-grid .btn-download {
+    flex: 1;
+    font-size: 13px;
+    padding: 12px 8px;
+}
+
+/* iOS Tugmasi stili (Qorong'i gradient) */
+.btn-ipa {
+    background: linear-gradient(135deg, #374151, #1f2937) !important;
+}
+
+.btn-ipa:hover {
+    background: linear-gradient(135deg, #4b5563, #374151) !important;
+}
 
 .modal-overlay.active {
     opacity: 1;
