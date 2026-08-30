@@ -19,20 +19,14 @@
     <!-- GSAP & Draggable -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Draggable.min.js"></script>
+    <!-- QRCode JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="dark-theme">
 
     <div class="bg-parallax" id="bgParallax"></div>
-
-    <!-- qolgan HTML kodlar shu yerdan davom etadi -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Draggable.min.js"></script>
-    <!-- QRCode JS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
-    <link rel="stylesheet" href="style.css">
-</head>
 
     <!-- Top Action Bar -->
     <div class="top-controls">
@@ -65,20 +59,20 @@
         <h1 class="title" id="typeTitle">Ahmadbek Majmuasi</h1>
         <p class="subtitle" id="typeSubtitle">Rasmiy mobil ilovasi</p>
 
-<!-- Download Buttons Box -->
-<div class="download-box download-grid">
-    <button class="btn-download" id="downloadBtnApk">
-        <i data-lucide="download"></i>
-        <span>Android (.APK)</span>
-        <div class="dl-progress" id="dlProgressApk"></div>
-    </button>
-    
-    <button class="btn-download btn-ipa" id="downloadBtnIpa">
-        <i data-lucide="apple"></i>
-        <span>iOS (.IPA)</span>
-        <div class="dl-progress" id="dlProgressIpa"></div>
-    </button>
-</div>
+        <!-- Download Buttons Box -->
+        <div class="download-box download-grid">
+            <button class="btn-download" id="downloadBtnApk">
+                <i data-lucide="download"></i>
+                <span>Android (.APK)</span>
+                <div class="dl-progress" id="dlProgressApk"></div>
+            </button>
+            
+            <button class="btn-download btn-ipa" id="downloadBtnIpa">
+                <i data-lucide="apple"></i>
+                <span>iOS (.IPA)</span>
+                <div class="dl-progress" id="dlProgressIpa"></div>
+            </button>
+        </div>
 
         <div class="action-buttons">
             <button class="btn-icon" id="openQrBtn" title="QR Kod"><i data-lucide="qr-code"></i></button>
@@ -86,11 +80,12 @@
             <button class="btn-icon" id="openFeedbackBtn" title="Fikr bildirish"><i data-lucide="message-square"></i></button>
         </div>
 
+        <!-- Dastlab yashirin turuvchi text -->
+        <p id="liveStatusText" style="display: none; margin-top: 14px; font-size: 13px; opacity: 0.8; text-align: center;">
+            Hozirda <span id="onlineCount" style="color: #4ade80; font-weight: 600;">1</span> kishi saftda
+        </p>
+
         <div class="info-grid">
-<!-- Dastlab yashirin turuvchi text -->
-<p id="liveStatusText" style="display: none; margin-top: 14px; font-size: 13px; opacity: 0.8; text-align: center;">
-    Hozirda <span id="onlineCount" style="color: #4ade80; font-weight: 600;">1</span> kishi saftda
-</p>
             <div class="info-item">
                 <div class="info-label">Fayl hajmi</div>
                 <div class="info-value">7.1 MB</div>
@@ -110,25 +105,23 @@
         </div>
     </div>
 
-<!-- QR Modal -->
-<div class="modal-overlay" id="qrModal">
-    <div class="modal-content">
-        <button class="modal-close">&times;</button>
-        <h3>Telefondan skanerlang</h3>
-        <div class="qr-placeholder">
-            <img src="qrcode.png" alt="QR Kod" style="width: 160px; height: 160px; border-radius: 12px; display: block; margin: 10px auto; object-fit: cover;">
+    <!-- QR Modal -->
+    <div class="modal-overlay" id="qrModal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h3>Telefondan skanerlang</h3>
+            <div class="qr-placeholder">
+                <img src="qrcode.png" alt="QR Kod" style="width: 160px; height: 160px; border-radius: 12px; display: block; margin: 10px auto; object-fit: cover;">
+            </div>
         </div>
     </div>
-</div>
-
-
 
     <!-- Feedback Modal -->
     <div class="modal-overlay" id="feedbackModal">
         <div class="modal-content">
             <button class="modal-close">&times;</button>
             <h3>Fikr bildirish</h3>
-            <textarea id="feedbackText" placeholder="Xabaringizni yazing..." rows="4" class="custom-input"></textarea>
+            <textarea id="feedbackText" placeholder="Xabaringizni yozing..." rows="4" class="custom-input"></textarea>
             <button class="btn-download width-100" id="sendFeedbackBtn" style="margin-top: 10px;">Yuborish</button>
         </div>
     </div>
