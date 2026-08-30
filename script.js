@@ -271,3 +271,20 @@ window.addEventListener('keydown', (event) => {
         }
     }
 });
+
+// Oflayn rejim (Service Worker va Internet indikatori)
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+            .then(() => console.log("Oflayn rejim faollashdi"))
+            .catch((err) => console.log("SW xatosi:", err));
+    });
+}
+
+window.addEventListener('offline', () => {
+    if (typeof showToast === 'function') showToast("Internet uzildi. Oflayn rejimdasiz!");
+});
+
+window.addEventListener('online', () => {
+    if (typeof showToast === 'function') showToast("Internet qayta tiklandi!");
+});
